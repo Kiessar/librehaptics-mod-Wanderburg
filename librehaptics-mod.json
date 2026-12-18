@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 3,
+  "id": "mod-Wanderburg",
+  "name": "Wanderburg",
+  "version": "0.1.0",
+  "author": "Kiessar",
+  "description": "Haptics for Wanderburg from the game's own methods: player damage scaled by amount and low health, collisions by speed, pickups, heals, hazards and death.",
+  "protocols": [
+    "bHaptics"
+  ],
+  "categories": [
+    "pc"
+  ],
+  "targets": {
+    "pc": {
+      "steamAppId": 3624140,
+      "steamFolderName": "Wanderburg Game",
+      "executableNames": [
+        "Wanderburg.exe"
+      ],
+      "protonSupport": "proton",
+      "installPathHints": [
+        "steamapps/common/Wanderburg Game"
+      ],
+      "releaseUrl": "https://github.com/Kiessar/mod-Wanderburg/releases",
+      "note": "EventForge BepInEx 6 (IL2CPP) plugin. BepInEx must already be installed in the game folder; Transport.Url and the mapping path live in the plugin's BepInEx config file.",
+      "detection": {
+        "matchMode": "all",
+        "versionSource": "auto",
+        "rules": [
+          {
+            "type": "file",
+            "path": "BepInEx/plugins",
+            "fileName": "WanderburgEventTap.dll"
+          }
+        ]
+      },
+      "install": {
+        "steps": [
+          {
+            "kind": "mod_zip",
+            "fileName": "WanderburgEventTap-0.1.0.zip",
+            "assetPattern": "WanderburgEventTap-*.zip",
+            "targetPath": "BepInEx/plugins",
+            "writeVersionMarker": false,
+            "downloadUrl": "https://github.com/Kiessar/mod-Wanderburg/releases/download/v0.1.0/WanderburgEventTap-0.1.0.zip",
+            "sha256": "fb875e58a5c58dd58eac2bbcab52a1f541d454ab34f1eddf8e5d19407a15e86c",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "uninstall": {
+        "uninstallApk": false,
+        "removeLocalPack": true,
+        "deleteTrackedFiles": true,
+        "deleteFiles": [
+          {
+            "path": "BepInEx/plugins",
+            "fileName": "WanderburgEventTap.dll"
+          }
+        ],
+        "deleteFolders": [
+          "BepInEx/config/EventForge/WanderburgEventTap"
+        ]
+      }
+    }
+  }
+}

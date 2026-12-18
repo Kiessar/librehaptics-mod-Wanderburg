@@ -1,0 +1,757 @@
+{
+ "out_dir": "E:\\dev\\mod-Wanderburg\\src",
+ "name": "WanderburgEventTap",
+ "guid": "dev.chris.eventforge.wanderburg",
+ "variant": "LibreHaptics",
+ "game": "wanderburg",
+ "events": [
+  {
+   "index": 0,
+   "id": "ActivateEnvironmentWithManager.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 1,
+   "id": "ActiveModuleSaw.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 2,
+   "id": "ActiveModuleSaw.OnTriggerExit",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 3,
+   "id": "Agent.TakeDamageWithArtifactKillEffectSuppression",
+   "category": "damage",
+   "score": 0.99
+  },
+  {
+   "index": 4,
+   "id": "Agent.TryConsumeKnockbackCollisionDamage",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 5,
+   "id": "AgentVehicle.EnableRamCollisionChain",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 6,
+   "id": "AgentVehicle.OnCollisionEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 7,
+   "id": "AgentVehicle.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 8,
+   "id": "AgentVehicle.TryApplyKnockbackCollisionArtifactDamage",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 9,
+   "id": "AttackModuleRam.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 10,
+   "id": "AttractionZone.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 11,
+   "id": "AttractionZone.OnTriggerExit",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 12,
+   "id": "AutoTurret.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 13,
+   "id": "AutoTurret.OnTriggerExit",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 14,
+   "id": "BiomeCollider.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 15,
+   "id": "BiomeCollider.OnTriggerExit",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 16,
+   "id": "BiomeLock.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 17,
+   "id": "BossMouth.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 18,
+   "id": "BossMouth.OnTriggerExit",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 19,
+   "id": "CaptainBurningTouchCollisionRelay.OnCollisionEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 20,
+   "id": "DamageZone2.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 21,
+   "id": "DamageZone2.OnTriggerExit",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 22,
+   "id": "DamageZoneSimple.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 23,
+   "id": "DamageZoneSimple.OnTriggerExit",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 24,
+   "id": "EnemyAttackTriggerHandler.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 25,
+   "id": "EventCompound.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 26,
+   "id": "EventTriggerHandler.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 27,
+   "id": "FlameZone.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 28,
+   "id": "FlameZone.OnTriggerExit",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 29,
+   "id": "ForceMageStorm.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 30,
+   "id": "ForceMageZone.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 31,
+   "id": "GameStatisticsTracker.NotifyDamageTaken",
+   "category": "damage",
+   "score": 0.99
+  },
+  {
+   "index": 32,
+   "id": "Harvester.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 33,
+   "id": "HealthStation.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 34,
+   "id": "ItemCollectorV2.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 35,
+   "id": "Mine.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 36,
+   "id": "Module2Ramme.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 37,
+   "id": "OnTriggerEvent.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 38,
+   "id": "OnTriggerEvent.OnTriggerExit",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 39,
+   "id": "OverworldLevel.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 40,
+   "id": "OverworldLevel.OnTriggerExit",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 41,
+   "id": "OverworldVehicleController.OnCollisionEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 42,
+   "id": "ProjectileAbsorber.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 43,
+   "id": "ProjectileV2.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 44,
+   "id": "RoamingStorm.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 45,
+   "id": "RoamingStorm.OnTriggerExit",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 46,
+   "id": "ShakeOnTrigger.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 47,
+   "id": "ShakeOnTrigger.OnTriggerExit",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 48,
+   "id": "SimpleCrushEnemies.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 49,
+   "id": "SimpleDamageZone.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 50,
+   "id": "SimpleDamageZone.OnTriggerExit",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 51,
+   "id": "SlowField.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 52,
+   "id": "SourcererDamageZone.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 53,
+   "id": "SourcererDamageZone.OnTriggerExit",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 54,
+   "id": "SpecialArea.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 55,
+   "id": "SpecialArea.OnTriggerExit",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 56,
+   "id": "TriggerEnterDamage.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 57,
+   "id": "TriggerHandler.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 58,
+   "id": "TriggerHandler.OnTriggerExit",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 59,
+   "id": "TriggerHandlerUIReserve.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 60,
+   "id": "TriggerPositionIncrement.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 61,
+   "id": "TriggerPositionIncrement.OnTriggerExit",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 62,
+   "id": "TriggerRotation.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 63,
+   "id": "TriggerRotation.OnTriggerExit",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 64,
+   "id": "UnitPlow.OnTriggerEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 65,
+   "id": "UnitPlow.OnTriggerExit",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 66,
+   "id": "VM.OnCollisionEnter",
+   "category": "impact",
+   "score": 0.99
+  },
+  {
+   "index": 67,
+   "id": "VM.TakeDamage",
+   "category": "damage",
+   "score": 0.99
+  },
+  {
+   "index": 68,
+   "id": "Agent.ClearKnockbackCollisionDamageContext",
+   "category": "impact",
+   "score": 0.96
+  },
+  {
+   "index": 69,
+   "id": "CaptainBurningTouch.OnPlayerVehicleCollision",
+   "category": "impact",
+   "score": 0.94
+  },
+  {
+   "index": 70,
+   "id": "DamageZone2.DealDamage",
+   "category": "damage",
+   "score": 0.9
+  },
+  {
+   "index": 71,
+   "id": "GM.EnterPauseMenu",
+   "category": "ui",
+   "score": 0.9
+  },
+  {
+   "index": 72,
+   "id": "GM.ExitPauseMenu",
+   "category": "ui",
+   "score": 0.9
+  },
+  {
+   "index": 73,
+   "id": "ItemCollectorV2.CollectDropPrefabImmediately",
+   "category": "item",
+   "score": 0.9
+  },
+  {
+   "index": 74,
+   "id": "ProjectileV2.DealDamageToEnemy",
+   "category": "damage",
+   "score": 0.9
+  },
+  {
+   "index": 75,
+   "id": "ProjectileV2.DealDamageToPlayer",
+   "category": "damage",
+   "score": 0.9
+  },
+  {
+   "index": 76,
+   "id": "VM.OnTakeDamageFlash",
+   "category": "damage",
+   "score": 0.9
+  },
+  {
+   "index": 77,
+   "id": "VM.ApplyShieldDamage",
+   "category": "damage",
+   "score": 0.89
+  },
+  {
+   "index": 78,
+   "id": "Agent.ApplyDamageWithArtifactKillEffectSuppression",
+   "category": "damage",
+   "score": 0.88
+  },
+  {
+   "index": 79,
+   "id": "AgentStateUI.OnDeathAnim",
+   "category": "death",
+   "score": 0.88
+  },
+  {
+   "index": 80,
+   "id": "MC.CompleteBossSpawnUIReveal",
+   "category": "progression",
+   "score": 0.88
+  },
+  {
+   "index": 81,
+   "id": "Soundmanager.OnDeath",
+   "category": "death",
+   "score": 0.88
+  },
+  {
+   "index": 82,
+   "id": "BossDeathDamageCap.CapDamage",
+   "category": "damage",
+   "score": 0.87
+  },
+  {
+   "index": 83,
+   "id": "Module2BackDash.ApplyNitroMiniDash",
+   "category": "movement",
+   "score": 0.87
+  },
+  {
+   "index": 84,
+   "id": "VM.Heal",
+   "category": "item",
+   "score": 0.87
+  },
+  {
+   "index": 85,
+   "id": "VM.ApplyControllableRamBoost",
+   "category": "impact",
+   "score": 0.86
+  },
+  {
+   "index": 86,
+   "id": "ActiveModuleSaw.DealDamage",
+   "category": "damage",
+   "score": 0.85
+  },
+  {
+   "index": 87,
+   "id": "MC.TakeDamageDirectFeedback",
+   "category": "damage",
+   "score": 0.85
+  },
+  {
+   "index": 88,
+   "id": "RoamingStorm.DealDamageRoutine",
+   "category": "damage",
+   "score": 0.85
+  },
+  {
+   "index": 89,
+   "id": "VM.TakeDamageAnimation",
+   "category": "damage",
+   "score": 0.85
+  },
+  {
+   "index": 90,
+   "id": "Explosion.QueryExplosionOverlap",
+   "category": "impact",
+   "score": 0.84
+  },
+  {
+   "index": 91,
+   "id": "ItemV2.OnCollect",
+   "category": "item",
+   "score": 0.83
+  },
+  {
+   "index": 92,
+   "id": "Boss.TriggerBossDeathEffects",
+   "category": "death",
+   "score": 0.82
+  },
+  {
+   "index": 93,
+   "id": "BossRammeMortarPhases.OnBossDeath",
+   "category": "death",
+   "score": 0.82
+  },
+  {
+   "index": 94,
+   "id": "CameraRig.CompleteBossSpawnSequence",
+   "category": "progression",
+   "score": 0.82
+  },
+  {
+   "index": 95,
+   "id": "ItemCollectorV2.PlayPickupSound",
+   "category": "item",
+   "score": 0.82
+  },
+  {
+   "index": 96,
+   "id": "Module2_SideFlamethrower.ApplyLegendarySlotDamageFactor",
+   "category": "damage",
+   "score": 0.82
+  },
+  {
+   "index": 97,
+   "id": "TankSnapperScript.ApplySnapDamage",
+   "category": "damage",
+   "score": 0.82
+  },
+  {
+   "index": 98,
+   "id": "Agent.DespawnWithDeathFeedbackNoRewards",
+   "category": "death",
+   "score": 0.8
+  },
+  {
+   "index": 99,
+   "id": "AgentStructure.TakeDamageAnimation",
+   "category": "damage",
+   "score": 0.8
+  },
+  {
+   "index": 100,
+   "id": "AgentUnit.TakeDamageAnimation",
+   "category": "damage",
+   "score": 0.8
+  },
+  {
+   "index": 101,
+   "id": "AgentVehicle.TakeDamageAnimation",
+   "category": "damage",
+   "score": 0.8
+  },
+  {
+   "index": 102,
+   "id": "AgentVehicle.TryPropagateRamCollisionChain",
+   "category": "impact",
+   "score": 0.8
+  },
+  {
+   "index": 103,
+   "id": "ArtifactSystem.CountVehicleDeath",
+   "category": "death",
+   "score": 0.8
+  },
+  {
+   "index": 104,
+   "id": "CameraRig.StartDeathZoom",
+   "category": "death",
+   "score": 0.8
+  },
+  {
+   "index": 105,
+   "id": "DeathAnimationVehicle.StartDeathAnimation",
+   "category": "death",
+   "score": 0.8
+  },
+  {
+   "index": 106,
+   "id": "GM.TestingUtilityToogleDamageNumbers",
+   "category": "damage",
+   "score": 0.8
+  },
+  {
+   "index": 107,
+   "id": "GM.UpgradeQueueUpgradeInstalled",
+   "category": "item",
+   "score": 0.8
+  },
+  {
+   "index": 108,
+   "id": "HealInsteadOfUpgrade.TryApplyAutomaticHealForUnavailableUpgrade",
+   "category": "item",
+   "score": 0.8
+  },
+  {
+   "index": 109,
+   "id": "MC.DieImmediately",
+   "category": "death",
+   "score": 0.8
+  },
+  {
+   "index": 110,
+   "id": "OptionsManager.ToggleDamageNumbers",
+   "category": "damage",
+   "score": 0.8
+  },
+  {
+   "index": 111,
+   "id": "VM.DamageFeedbackInit",
+   "category": "damage",
+   "score": 0.8
+  },
+  {
+   "index": 112,
+   "id": "VM.Death",
+   "category": "death",
+   "score": 0.8
+  },
+  {
+   "index": 113,
+   "id": "WaveSpawner.MigrateLegacyNeutralWaveSpawnDistance",
+   "category": "progression",
+   "score": 0.79
+  },
+  {
+   "index": 114,
+   "id": "ArtifactOption.OnPointerClick",
+   "category": "ui",
+   "score": 0.78
+  },
+  {
+   "index": 115,
+   "id": "DriveFeedback.OnStartSprint",
+   "category": "movement",
+   "score": 0.78
+  },
+  {
+   "index": 116,
+   "id": "DriveFeedback.OnStopSprint",
+   "category": "movement",
+   "score": 0.78
+  },
+  {
+   "index": 117,
+   "id": "DropdownSample.OnButtonClick",
+   "category": "ui",
+   "score": 0.78
+  },
+  {
+   "index": 118,
+   "id": "ModuleUpgradeOption.OnPointerClick",
+   "category": "ui",
+   "score": 0.78
+  },
+  {
+   "index": 119,
+   "id": "NewModuleOption.OnPointerClick",
+   "category": "ui",
+   "score": 0.78
+  }
+ ],
+ "player": {
+  "type": "VM",
+  "namespace": "",
+  "full_name": "VM",
+  "assembly": "Assembly-CSharp.dll",
+  "score": 0.97,
+  "hp_fields": [
+   "currentHP",
+   "maxHP"
+  ],
+  "damage_methods": [
+   "TakeDamage",
+   "ApplyShieldDamage",
+   "TakeDamageAnimation",
+   "DamageFeedbackInit",
+   "OnTakeDamageFlash"
+  ]
+ },
+ "runtime_files": [
+  "Evt.cs",
+  "Expr.cs",
+  "Mapping.cs",
+  "Protocol.cs",
+  "Runtime.cs",
+  "Sink.cs"
+ ],
+ "build": "dotnet build \"E:\\dev\\mod-Wanderburg\\src\\WanderburgEventTap.csproj\" -c Release -p:Variant=LibreHaptics",
+ "dll": "E:\\dev\\mod-Wanderburg\\src\\dist\\LibreHaptics\\WanderburgEventTap.dll"
+}
