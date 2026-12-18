@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build both variants and produce the release asset + sha256 sidecar.
+# Build the LhNative release variant (plus the legacy variants) and produce the asset + sha256 sidecar.
 #   ./scripts/build_release.sh [version]     (default: version from librehaptics-mod.json)
 # Requires the game's BepInEx references (see README "Build"); needs dotnet on PATH.
 set -euo pipefail
@@ -14,13 +14,13 @@ STAGE="build/stage"
 rm -rf build
 trap 'rm -rf build' EXIT
 
-for VARIANT in LibreHaptics TrueGear; do
+for VARIANT in LhNative LibreHaptics TrueGear; do
   dotnet build src/WanderburgEventTap.csproj -c Release -p:Variant="$VARIANT" -v:minimal
 done
 
-# release asset = LibreHaptics build (install step targetPath is BepInEx/plugins)
+# release asset = LhNative build (LH Native ABI, install step targetPath is BepInEx/plugins)
 mkdir -p "$STAGE/pkg"
-cp src/dist/LibreHaptics/WanderburgEventTap.dll "$STAGE/pkg/"
+cp src/dist/LhNative/WanderburgEventTap.dll "$STAGE/pkg/"
 python - "$STAGE/pkg" "dist/$ASSET" <<'PY'
 import os, sys, zipfile
 src, dst = sys.argv[1], sys.argv[2]

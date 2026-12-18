@@ -16,61 +16,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Validate librehaptics-mod.json (Schema v3)
+      - name: Validate librehaptics-mod.json (official LibreHaptics Schema v3 validator)
+        run: python3 scripts/lh_validate_manifest.py librehaptics-mod.json
+
+      - name: Tag matches entry version
+        if: startsWith(github.ref, 'refs/tags/v')
         run: |
           python3 - <<'PY'
-          import json, os, re, sys
-
+          import json, os, sys
           cat = json.load(open("librehaptics-mod.json", encoding="utf-8"))
-          problems = []
-
-          if cat.get("schemaVersion") != 3:
-              problems.append("schemaVersion must be 3")
-          for key in ("id", "name", "version", "author", "description"):
-              if not cat.get(key):
-                  problems.append(f"{key} missing")
-          if not cat.get("protocols"):
-              problems.append("protocols missing")
-
-          targets = cat.get("targets") or {}
-          allowed = {"pc", "pcvr", "standalone"}
-          if not targets:
-              problems.append("targets empty")
-          for tkey, t in targets.items():
-              if tkey not in allowed:
-                  problems.append(f"unknown target key {tkey}")
-              for key in ("detection", "install", "uninstall"):
-                  if not t.get(key):
-                      problems.append(f"targets.{tkey}.{key} missing")
-              rules = (t.get("detection") or {}).get("rules") or []
-              if not any(r.get("type") == "file" and r.get("fileName") for r in rules):
-                  problems.append(f"targets.{tkey}.detection needs a file rule")
-              steps = (t.get("install") or {}).get("steps") or []
-              if not steps:
-                  problems.append(f"targets.{tkey}.install.steps empty")
-              for st in steps:
-                  if st.get("kind") not in ("mod_zip", "mod_file"):
-                      problems.append(f"install step kind {st.get('kind')!r} unsupported")
-                  pat = st.get("assetPattern") or ""
-                  fn = st.get("fileName") or ""
-                  if not pat or not fn:
-                      problems.append("install step needs fileName + assetPattern")
-                  else:
-                      rx = "^" + re.escape(pat).replace(r"\*", ".*") + "$"
-                      if not re.match(rx, fn):
-                          problems.append(f"assetPattern {pat!r} does not match fileName {fn!r}")
-                  if st.get("version") != cat.get("version"):
-                      problems.append("install step version differs from entry version")
-
-          ref = os.environ.get("GITHUB_REF", "")
-          if ref.startswith("refs/tags/v"):
-              tag = ref[len("refs/tags/v"):]
-              if tag != cat.get("version"):
-                  problems.append(f"tag v{tag} does not match entry version {cat.get('version')}")
-
-          if problems:
-              print("FAILED:\n  " + "\n  ".join(problems)); sys.exit(1)
-          print(f"OK: {cat['id']} {cat['version']} targets={list(targets)}")
-          for st in steps:
-              print(f"   asset {st['fileName']} -> {st['targetPath']}")
+          tag = os.environ["GITHUB_REF"][len("refs/tags/v"):]
+          if tag != cat.get("version"):
+              sys.exit(f"tag v{tag} does not match entry version {cat.get('version')}")
+          print(f"OK: tag v{tag} == entry version {cat['version']}")
           PY

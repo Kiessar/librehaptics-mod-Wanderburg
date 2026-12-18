@@ -11,7 +11,7 @@ namespace EventForge
     internal sealed class Evt
     {
         public readonly int DefIndex;
-        public readonly long TMs = Environment.TickCount64;
+        public readonly long TMs = RT.NowMs;
         public long Inst;                                     // native pointer of the object, 0 if static
         public readonly Dictionary<string, double> Num = new Dictionary<string, double>(16, StringComparer.Ordinal);
         public readonly List<KeyValuePair<string, object>> Raw = new List<KeyValuePair<string, object>>(16);

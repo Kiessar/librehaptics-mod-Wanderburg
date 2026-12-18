@@ -1,9 +1,12 @@
 {
- "out_dir": "E:\\dev\\mod-Wanderburg\\src",
+ "out_dir": "E:\\dev\\librehaptics-mod-Wanderburg\\src",
  "name": "WanderburgEventTap",
  "guid": "dev.chris.eventforge.wanderburg",
- "variant": "LibreHaptics",
+ "variant": "LhNative",
  "game": "wanderburg",
+ "unity": "il2cpp",
+ "active_game": "pc-Wanderburg",
+ "managed_dir": "",
  "events": [
   {
    "index": 0,
@@ -747,11 +750,15 @@
  "runtime_files": [
   "Evt.cs",
   "Expr.cs",
+  "JsonShim.cs",
+  "LhClient.cs",
   "Mapping.cs",
+  "NativeMapping.cs",
+  "NativeSink.cs",
   "Protocol.cs",
   "Runtime.cs",
   "Sink.cs"
  ],
- "build": "dotnet build \"E:\\dev\\mod-Wanderburg\\src\\WanderburgEventTap.csproj\" -c Release -p:Variant=LibreHaptics",
- "dll": "E:\\dev\\mod-Wanderburg\\src\\dist\\LibreHaptics\\WanderburgEventTap.dll"
+ "build": "dotnet build \"E:\\dev\\librehaptics-mod-Wanderburg\\src\\WanderburgEventTap.csproj\" -c Release -p:Variant=LhNative",
+ "dll": "E:\\dev\\librehaptics-mod-Wanderburg\\src\\dist\\LhNative\\WanderburgEventTap.dll"
 }

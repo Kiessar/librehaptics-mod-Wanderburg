@@ -1,12 +1,12 @@
 {
   "schemaVersion": 3,
-  "id": "mod-Wanderburg",
+  "id": "pc-Wanderburg",
   "name": "Wanderburg",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "Kiessar",
-  "description": "Haptics for Wanderburg from the game's own methods: player damage scaled by amount and low health, collisions by speed, pickups, heals, hazards and death.",
+  "description": "Haptics for Wanderburg (Unity IL2CPP, BepInEx 6, LH Native ABI) from the game's own methods: player damage scaled by amount and low health, collisions by speed, pickups, heals, hazards and death.",
   "protocols": [
-    "bHaptics"
+    "LH Native"
   ],
   "categories": [
     "pc"
@@ -23,7 +23,8 @@
         "steamapps/common/Wanderburg Game"
       ],
       "releaseUrl": "https://github.com/Kiessar/librehaptics-mod-Wanderburg/releases",
-      "note": "EventForge BepInEx 6 (IL2CPP) plugin. BepInEx must already be installed in the game folder; Transport.Url and the mapping path live in the plugin's BepInEx config file.",
+      "modLoader": "bepinex",
+      "note": "EventForge BepInEx 6 (IL2CPP) plugin speaking the LibreHaptics LH Native ABI (64-byte LH_EventPacket over UDP 127.0.0.1:19800 + Windows SHM ring; SendSetActiveGame(pc-Wanderburg) at startup; FNV-1a effect_hash per effect tag so .lhfxpack overrides/mutes work). BepInEx 6 (IL2CPP, x64) must already be installed in the game folder. Transport.Host/Port/UseSharedMemory/ActiveGame and the mapping path live in the plugin's BepInEx config file (BepInEx/config/dev.chris.eventforge.wanderburg.cfg). 9 LHFX rules under 9 effect tags.",
       "detection": {
         "matchMode": "all",
         "versionSource": "auto",
@@ -39,13 +40,13 @@
         "steps": [
           {
             "kind": "mod_zip",
-            "fileName": "WanderburgEventTap-0.1.0.zip",
+            "fileName": "WanderburgEventTap-0.2.0.zip",
             "assetPattern": "WanderburgEventTap-*.zip",
             "targetPath": "BepInEx/plugins",
             "writeVersionMarker": false,
-            "downloadUrl": "https://github.com/Kiessar/librehaptics-mod-Wanderburg/releases/download/v0.1.0/WanderburgEventTap-0.1.0.zip",
-            "sha256": "fb875e58a5c58dd58eac2bbcab52a1f541d454ab34f1eddf8e5d19407a15e86c",
-            "version": "0.1.0"
+            "downloadUrl": "https://github.com/Kiessar/librehaptics-mod-Wanderburg/releases/download/v0.2.0/WanderburgEventTap-0.2.0.zip",
+            "sha256": "cf64939a36bbe0d2075f64d78fbae43930222aefe5d9d4fa1e0a4c6532721aa2",
+            "version": "0.2.0"
           }
         ]
       },

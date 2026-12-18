@@ -1,3 +1,4 @@
+#if !VARIANT_LHNATIVE
 using System;
 using System.Collections.Concurrent;
 using System.Net.WebSockets;
@@ -92,3 +93,4 @@ namespace EventForge
         }
     }
 }
+#endif

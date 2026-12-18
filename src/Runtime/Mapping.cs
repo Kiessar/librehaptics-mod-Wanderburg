@@ -12,7 +12,7 @@ namespace EventForge
     /// guarded by an expression over the captured parameters and the player pose
     /// (px/py/pz, fwd_x/fwd_z, hp, max_hp, hp_frac). Hot-reloaded on file change.
     /// </summary>
-    internal static class Mapper
+    internal static partial class Mapper
     {
         static JsonDocument _doc;
         static string _path;
@@ -75,7 +75,7 @@ namespace EventForge
         {
             if (_doc == null) return;
 
-            long now = Environment.TickCount64;
+            long now = RT.NowMs;
             if (now - _lastCheckMs > 2000)
             {
                 _lastCheckMs = now;
@@ -118,6 +118,16 @@ namespace EventForge
                     }
 
                     if (!rule.TryGetProperty("lhfx", out var asset)) continue;
+#if VARIANT_LHNATIVE
+                    var packets = RenderNative(asset, e);
+                    if (packets.Count == 0) continue;
+
+                    _lastFire[ruleKey] = now;
+                    if (mutex != null) _lastMutex[mutex] = now;
+                    if (RT.LogEffects)
+                        RT.Log.LogInfo($"[fx] rule#{index} {e.Id} -> {packets.Count} packet(s)");
+                    foreach (var p in packets) RT.NativeSink?.Send(p);
+#else
                     var messages = Render(asset, e);
                     if (messages.Count == 0) continue;
 
@@ -126,6 +136,7 @@ namespace EventForge
                     if (RT.LogEffects)
                         RT.Log.LogInfo($"[fx] rule#{index} {e.Id} -> {messages.Count} msg");
                     foreach (var m in messages) RT.HapticsSink?.Enqueue(m);
+#endif
                 }
                 catch (Exception ex)
                 {
@@ -136,13 +147,12 @@ namespace EventForge
 
         // ---------------------------------------------------------------- render
 
-        static List<string> Render(JsonElement asset, Evt e)
+        /// <summary>Shared preamble: event parameters + player pose as variables, telemetry_bindings
+        /// resolved in order, and the effect key = metadata.id (falls back to the event id).</summary>
+        static Dictionary<string, double> PrepareVars(JsonElement asset, Evt e, out string key)
         {
-            var result = new List<string>();
-            if (RT.CaptureOnly) return result;
-
             var vars = new Dictionary<string, double>(e.Num, StringComparer.Ordinal);
-            string key = e.Id;
+            key = e.Id;
             if (asset.TryGetProperty("metadata", out var md) && md.ValueKind == JsonValueKind.Object)
             {
                 if (md.TryGetProperty("id", out var id) && id.ValueKind == JsonValueKind.String) key = id.GetString();
@@ -157,6 +167,19 @@ namespace EventForge
                     vars[b.Name] = SafeEval(b.Value.GetString(), vars, b.Name);
                 }
             }
+            return vars;
+        }
+
+#if !VARIANT_LHNATIVE
+        // The vendor variants (bHaptics dot mode / TrueGear) render LHFX layers to motor pulses
+        // and serialize them into WebSocket frames. The LhNative variant renders packets directly
+        // in NativeMapping.cs instead, so this block is not compiled into it.
+        static List<string> Render(JsonElement asset, Evt e)
+        {
+            var result = new List<string>();
+            if (RT.CaptureOnly) return result;
+
+            var vars = PrepareVars(asset, e, out string key);
 
             if (!asset.TryGetProperty("layers", out var layers) || layers.ValueKind != JsonValueKind.Array) return result;
 
@@ -273,6 +296,8 @@ namespace EventForge
             foreach (int idx in Protocol.SectorIndices(sector, fill))
                 pulses.Add(new Pulse(idx, offset, dur, Clamp(intensity * gain), Clamp(intensity * gain * sustain)));
         }
+
+#endif // !VARIANT_LHNATIVE
 
         /// <summary>Angle of (source - player) around the vertical axis, 0 = ahead, +90 = right.</summary>
         static int PoseSector(Evt e, float sx, float sz)

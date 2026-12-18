@@ -1,4 +1,4 @@
-# Wanderburg EventTap — fine-tuning state (saved 2026-12-18)
+# Wanderburg EventTap — fine-tuning state (0.2.0, updated 2026-12-18)
 
 Everything needed to resume or hand off without redoing the exploration.
 
@@ -7,9 +7,17 @@ Everything needed to resume or hand off without redoing the exploration.
 - Game: **Wanderburg** (Steam appid **3624140**, folder `Wanderburg Game`), Unity **IL2CPP**, BepInEx 6.
 - Dump: `E:\dev\truegear-mods\dump\wanderburg\dump.cs` (Il2CppDumper; 19 398 types / 137 263 methods).
 - Player type: **VM** (`currentHP` / `maxHP`, `transform`), hp max 60 on foot, 100 in some runs.
-- Transport used for the playtests: **LibreHaptics Player Desktop 0.5.6** (built from
+- Transport used for the 0.1.0 playtests: **LibreHaptics Player Desktop 0.5.6** (built from
   `E:\dev\librehaptics-phone\repo`, exe in `E:\dev\librehaptics-phone\desktop-build`), bHaptics
   emulator on `ws://127.0.0.1:15881/v2/feedbacks`, TrueGear vest over BLE.
+- Transport since 0.2.0: **LH Native ABI** - 64-byte `LH_EventPacket` over UDP `127.0.0.1:19800`
+  (Player `LocalUdpEventPort`) + Windows 128 KB SHM ring, via the vendored `sdk/csharp/LhClient.cs`
+  (LibreHaptics-Docs). `SendSetActiveGame("pc-Wanderburg")` at startup; every packet carries the
+  FNV-1a hash of its effect tag (`metadata.id`) for `.lhfxpack` overrides/mutes in `user_overrides/`
+  or `packs/pc-Wanderburg/`; vibro layers send `SuppressEms`, bus from `metadata.target_bus`,
+  attack sharpness `1 - attack_ms/120`, decay floored to 92 ms for torso one-shots (ERM).
+  **The 0.2.0 native build is compile + manifest validity only, not yet run in the game**; the 0.1.0
+  rules themselves are unchanged (only the tag ids were renamed to PascalCase).
 
 ## Artifacts (this folder)
 
@@ -46,6 +54,11 @@ fields are extracted but not hooked.
 | `VM.ApplyShieldDamage`               | `clamp(0.14 + 0.045*damage, 0.14, 0.5)`                | never fired (no shield) |
 | `VM.Death`                           | `0.95`                                                 | never fired; hp never dropped below 0.15 |
 
+Effect tags (0.2.0+, LHFX `metadata.id`, FNV-1a-hashed into `effect_hash`): `WanderburgPlayerDamage`,
+`WanderburgItemCollect`, `WanderburgItemPickup`, `WanderburgPlayerCrash`, `WanderburgPlayerHazard`,
+`WanderburgPlayerFire`, `WanderburgPlayerHeal`, `WanderburgPlayerShieldHit`, `WanderburgPlayerDeath`
+(one tag per rule above, in table order).
+
 Config (`<game>/BepInEx/config/dev.chris.eventforge.wanderburg.cfg`): `CaptureOnly=false`,
 `DebugLog=false`, `MaxEventsPerSecond=200`, `MinIntervalMs=0`, `TestPulseOnLoad=false`,
 `ForwardSourceCamera=true`, `Categories` = all ten.
@@ -65,24 +78,31 @@ Config (`<game>/BepInEx/config/dev.chris.eventforge.wanderburg.cfg`): `CaptureOn
 
     cd E:\dev\eventforge
     python -m eventforge extract E:/dev/truegear-mods/dump/wanderburg/dump.cs --out ../eventforge-mods/wanderburg --game wanderburg
-    python -m eventforge gen ../eventforge-mods/wanderburg/events.json --out ../eventforge-mods/wanderburg/mod \
+    # 0.2.0 project lives in the mod repo; regenerate it from the repo's dev/events.json:
+    python -m eventforge gen "E:/dev/librehaptics-mod-Wanderburg/dev/events.json" --out "E:/dev/librehaptics-mod-Wanderburg/src" \
         --game-dir "E:/SteamLibrary/steamapps/common/Wanderburg Game" --name WanderburgEventTap \
-        --variant LibreHaptics --max 120 --min-score 0.5 --player-type VM
-    cd ../eventforge-mods/wanderburg/mod && dotnet build WanderburgEventTap.csproj -c Release -p:Variant=LibreHaptics
-    python -m eventforge install ../eventforge-mods/wanderburg/mod --game-dir "E:/SteamLibrary/steamapps/common/Wanderburg Game"
+        --guid dev.chris.eventforge.wanderburg --display "Wanderburg EventTap (EventForge)" \
+        --variant LhNative --ids "<120 ids from src/generation.json>" --player-type VM --active-game pc-Wanderburg \
+        --default-mapping "E:/dev/librehaptics-mod-Wanderburg/mapping.json"
+    cd ../librehaptics-mod-Wanderburg && ./scripts/build_release.sh 0.2.0
+    python -m eventforge install ../librehaptics-mod-Wanderburg/src --game-dir "E:/SteamLibrary/steamapps/common/Wanderburg Game" --variant LhNative --name WanderburgEventTap.dll
     cp ../mapping.json "<game>/BepInEx/config/EventForge/WanderburgEventTap/mapping.json"
 
 Tuning only needs the mapping file (hot-reloaded, 2 s) — no rebuild.
 
 ## State of the game folder right now
 
-- `BepInEx/plugins/WanderburgEventTap.dll` — LibreHaptics build (installed).
+- `BepInEx/plugins/WanderburgEventTap.dll` — 0.1.0 LibreHaptics-variant build (installed 2026-12-18; the
+  0.2.0 LhNative build is not installed yet).
 - `BepInEx/plugins/WanderburgTrueGear.dll.disabled` — the user's original hand-written mod, parked at
   `<this repo>/backup/WanderburgTrueGear.dll.disabled`; restore to re-enable.
 - LibreHaptics Player Desktop running detached (bHaptics 15881 / TrueGear 18233), vest on BLE.
 
 ## Open items
 
+- Verify the 0.2.0 native build in-game: install `dist/LhNative/WanderburgEventTap.dll`, run with
+  `DebugLog=true`, expect `[LH Native] active game -> pc-Wanderburg`, `transport sending to
+  udp://127.0.0.1:19800+shm`, `[fx] rule#N <event> -> N packet(s)` and the same feel as 0.1.0.
 - Physical check of the new floor (a 0.4 hit should now read ~0.35 and be clearly above pickups).
 - Death/cue: `VM.Death` never fires; find the real death entry point with a capture-only session
   (candidates in `events.json`, category `death`, type `VM*`) if a death effect is wanted.

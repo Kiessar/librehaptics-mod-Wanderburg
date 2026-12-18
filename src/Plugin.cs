@@ -6,17 +6,28 @@ using System.Reflection;
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
+#if !UNITY_MONO
 using BepInEx.Unity.IL2CPP;
+#endif
 using HarmonyLib;
 
 namespace EventForge
 {
-    [BepInPlugin(Guid, "wanderburg EventTap (EventForge)", Version)]
+    [BepInPlugin(Guid, "Wanderburg EventTap (EventForge)", Version)]
+#if UNITY_MONO
+    // BepInEx 5 (Mono): BaseUnityPlugin is a MonoBehaviour, the host calls Awake().
+    public sealed class Plugin : BaseUnityPlugin
+#else
     public sealed class Plugin : BasePlugin
+#endif
     {
         public const string Guid = "dev.chris.eventforge.wanderburg";
-        public const string Version = "0.1.0";
-#if VARIANT_LH
+        public const string Version = "0.2.0";
+#if VARIANT_LHNATIVE
+        public const string VariantName = "LH Native";
+        public const string DefaultUrl = "127.0.0.1:19800";
+        public const string DefaultActiveGame = "pc-Wanderburg";
+#elif VARIANT_LH
         public const string VariantName = "LibreHaptics";
         public const string DefaultUrl = "ws://127.0.0.1:15881/v2/feedbacks";
 #else
@@ -24,9 +35,16 @@ namespace EventForge
         public const string DefaultUrl = "ws://127.0.0.1:18233/v1/tact/";
 #endif
 
+#if UNITY_MONO
+        private void Awake()
+        {
+            var Log = Logger;   // BaseUnityPlugin exposes Logger, BasePlugin exposes Log
+            RT.Log = Logger;
+#else
         public override void Load()
         {
             RT.Log = base.Log;
+#endif
             RT.VariantName = VariantName;
             RT.UuidPrefix = "wanderburg";
             RT.Init(Defs.Count);
@@ -50,7 +68,17 @@ namespace EventForge
                 "Per-event minimum interval in ms (0 = off; use to tame per-frame hooks).");
             var mappingPath = Config.Bind("Mapping", "MappingFile", "BepInEx/config/EventForge/WanderburgEventTap/mapping.json",
                 "LHFX mapping file: event -> haptic asset. Default written on first run; hot-reloaded on change.");
+#if VARIANT_LHNATIVE
+            var host = Config.Bind("Transport", "Host", "127.0.0.1", "LibreHaptics Player host (LH Native ABI, UDP).");
+            var port = Config.Bind("Transport", "Port", 19800,
+                "LibreHaptics Player LH Native UDP port (Player setting LocalUdpEventPort).");
+            var useShm = Config.Bind("Transport", "UseSharedMemory", true,
+                "Use the Windows 128 KB shared-memory ring when the Player exposes it; false = UDP only.");
+            var activeGame = Config.Bind("Transport", "ActiveGame", DefaultActiveGame,
+                "Game id passed to SendSetActiveGame at startup (packs/<id> overrides, GAME: badge). Empty = skip.");
+#else
             var url = Config.Bind("Transport", "Url", DefaultUrl, "WebSocket endpoint of the haptic host.");
+#endif
 
             RT.Enabled = enabled.Value;
             RT.DebugEvents = debug.Value;
@@ -75,6 +103,13 @@ namespace EventForge
             if (capture.Value) Bus.OpenCapture(Abs(root, capturePath.Value));
             Mapper.Load(Abs(root, mappingPath.Value), DefaultMapping.Json);
 
+#if VARIANT_LHNATIVE
+            int nativePort = Math.Max(1, Math.Min(65535, port.Value));
+            RT.NativeSink = new NativeSink(host.Value ?? "127.0.0.1", nativePort, useShm.Value, testOnLoad.Value);
+            RT.NativeSink.SendActiveGame(activeGame.Value ?? "");
+            RT.NativeSink.Start();
+            string transportDesc = RT.NativeSink.Endpoint + " (" + VariantName + ", activeGame=" + (activeGame.Value ?? "") + ")";
+#else
             Uri uri;
             if (!Uri.TryCreate(url.Value, UriKind.Absolute, out uri))
             {
@@ -83,6 +118,8 @@ namespace EventForge
             }
             RT.HapticsSink = new Sink(uri, testOnLoad.Value);
             RT.HapticsSink.Start();
+            string transportDesc = uri.ToString();
+#endif
 
             // one class at a time: a single unresolvable target must not stop the rest
             var harmony = new Harmony(Guid);
@@ -103,7 +140,7 @@ namespace EventForge
             }
             Log.LogInfo($"[{VariantName}] Harmony: {patched} patch classes applied, {failed} failed.");
 
-            Log.LogInfo($"[{VariantName}] loaded v{Version}: {Defs.Count} events extracted, {active} active, transport={uri}");
+            Log.LogInfo($"[{VariantName}] loaded v{Version}: {Defs.Count} events extracted, {active} active, transport={transportDesc}");
         }
 
         static string Abs(string root, string p) => Path.IsPathRooted(p) ? p : Path.Combine(root, p);

@@ -17,7 +17,7 @@ namespace EventForge
       "lhfx": {
         "lhfx_version": "1.1",
         "metadata": {
-          "id": "wanderburg.player.damage",
+          "id": "WanderburgPlayerDamage",
           "name": "Player takes damage",
           "author": "eventforge",
           "version": "1.1.0",
@@ -76,7 +76,7 @@ namespace EventForge
       "lhfx": {
         "lhfx_version": "1.1",
         "metadata": {
-          "id": "wanderburg.item.collect",
+          "id": "WanderburgItemCollect",
           "name": "Item collected (tick)",
           "author": "eventforge",
           "version": "1.0.0",
@@ -120,7 +120,7 @@ namespace EventForge
       "lhfx": {
         "lhfx_version": "1.1",
         "metadata": {
-          "id": "wanderburg.item.pickup",
+          "id": "WanderburgItemPickup",
           "name": "Pickup blip",
           "author": "eventforge",
           "version": "1.0.0",
@@ -166,7 +166,7 @@ namespace EventForge
       "lhfx": {
         "lhfx_version": "1.1",
         "metadata": {
-          "id": "wanderburg.player.crash",
+          "id": "WanderburgPlayerCrash",
           "name": "Vehicle bump / plowing",
           "author": "eventforge",
           "version": "1.1.0",
@@ -212,7 +212,7 @@ namespace EventForge
       "lhfx": {
         "lhfx_version": "1.1",
         "metadata": {
-          "id": "wanderburg.player.hazard",
+          "id": "WanderburgPlayerHazard",
           "name": "Entering damage zone",
           "author": "eventforge",
           "version": "1.0.0",
@@ -258,7 +258,7 @@ namespace EventForge
       "lhfx": {
         "lhfx_version": "1.1",
         "metadata": {
-          "id": "wanderburg.player.fire",
+          "id": "WanderburgPlayerFire",
           "name": "Burning zone",
           "author": "eventforge",
           "version": "1.0.0",
@@ -303,7 +303,7 @@ namespace EventForge
       "lhfx": {
         "lhfx_version": "1.1",
         "metadata": {
-          "id": "wanderburg.player.heal",
+          "id": "WanderburgPlayerHeal",
           "name": "Player heals",
           "author": "eventforge",
           "version": "1.1.0",
@@ -350,7 +350,7 @@ namespace EventForge
       "lhfx": {
         "lhfx_version": "1.1",
         "metadata": {
-          "id": "wanderburg.player.shield_hit",
+          "id": "WanderburgPlayerShieldHit",
           "name": "Shield absorbs damage",
           "author": "eventforge",
           "version": "1.0.0",
@@ -394,7 +394,7 @@ namespace EventForge
       "lhfx": {
         "lhfx_version": "1.1",
         "metadata": {
-          "id": "wanderburg.player.death",
+          "id": "WanderburgPlayerDeath",
           "name": "Player destroyed",
           "author": "eventforge",
           "version": "1.0.0",
