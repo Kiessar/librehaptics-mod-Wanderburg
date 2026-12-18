@@ -95,8 +95,8 @@ Variant `TrueGear` targets the TrueGear emulator socket instead of the bHaptics 
 from the tag + release asset, `assetPattern` (`WanderburgEventTap-*.zip`) is how it finds the
 asset. When the version changes, update the entry with
 
-    cd ../eventforge && python -m eventforge package --mod-dir ../mod-Wanderburg/src \
-        --out ../mod-Wanderburg --variant LibreHaptics --target pc --owner-repo Kiessar/mod-Wanderburg ...
+    cd ../eventforge && python -m eventforge package --mod-dir ../librehaptics-mod-Wanderburg/src \
+        --out ../librehaptics-mod-Wanderburg --variant LibreHaptics --target pc --owner-repo Kiessar/librehaptics-mod-Wanderburg ...
 
 ## Layout
 

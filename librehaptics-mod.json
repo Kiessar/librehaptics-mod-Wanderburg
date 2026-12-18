@@ -22,7 +22,7 @@
       "installPathHints": [
         "steamapps/common/Wanderburg Game"
       ],
-      "releaseUrl": "https://github.com/Kiessar/mod-Wanderburg/releases",
+      "releaseUrl": "https://github.com/Kiessar/librehaptics-mod-Wanderburg/releases",
       "note": "EventForge BepInEx 6 (IL2CPP) plugin. BepInEx must already be installed in the game folder; Transport.Url and the mapping path live in the plugin's BepInEx config file.",
       "detection": {
         "matchMode": "all",
@@ -43,7 +43,7 @@
             "assetPattern": "WanderburgEventTap-*.zip",
             "targetPath": "BepInEx/plugins",
             "writeVersionMarker": false,
-            "downloadUrl": "https://github.com/Kiessar/mod-Wanderburg/releases/download/v0.1.0/WanderburgEventTap-0.1.0.zip",
+            "downloadUrl": "https://github.com/Kiessar/librehaptics-mod-Wanderburg/releases/download/v0.1.0/WanderburgEventTap-0.1.0.zip",
             "sha256": "fb875e58a5c58dd58eac2bbcab52a1f541d454ab34f1eddf8e5d19407a15e86c",
             "version": "0.1.0"
           }
